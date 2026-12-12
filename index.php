@@ -119,7 +119,7 @@ function e(string $s): string
     <!-- BAGIAN 2: SOAL -->
     <section id="soal" class="soal-section relative px-4 pb-24 pt-10 sm:pt-12 scroll-mt-14 overflow-hidden">
       <!-- Dekorasi samping kiri (jamur bercahaya saja, tanpa kapal/pusaran di kiri bawah) & kanan (bintang + jalur emas + perahu kertas) -->
-      <img src="assets/quiz-mushrooms-left.png" alt="" aria-hidden="true" class="soal-deco-left hidden lg:block pointer-events-none select-none">
+      <img src="assets/quiz-mushrooms-left.jpeg" alt="" aria-hidden="true" class="soal-deco-left hidden lg:block pointer-events-none select-none">
       <img src="assets/quiz-boat-star-right.jpeg" alt="" aria-hidden="true" class="soal-deco-right gambar-fade hidden lg:block pointer-events-none select-none">
 
       <div class="max-w-2xl mx-auto relative z-10">
