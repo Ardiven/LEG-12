@@ -1,0 +1,448 @@
+html {
+  background: #061124;
+  -webkit-text-size-adjust: 100%;
+}
+.btn-gold, .btn-ghost, a, button { touch-action: manipulation; }
+
+body {
+  background:
+    radial-gradient(1200px 520px at 50% 0%, rgba(36, 84, 148, 0.24), transparent 70%),
+    #061124;
+}
+
+/* Teks emas metalik */
+.gold-text {
+  background: linear-gradient(180deg, #fff6c9 0%, #f1ca68 48%, #b9821e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 16px rgba(255, 204, 88, 0.38));
+}
+.gambar-fade {
+  display: block;
+  /* Dukungan Chrome, Safari, Edge */
+  -webkit-mask-image: 
+    linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  -webkit-mask-composite: source-in;
+
+  /* Standar CSS */
+  mask-image: 
+    linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* ========== HERO ========== */
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 18%, rgba(5, 13, 28, 0.56), transparent 72%),
+    linear-gradient(180deg, rgba(5, 13, 28, 0.52) 0%, rgba(5, 13, 28, 0.12) 42%, rgba(8, 21, 40, 0.45) 100%);
+  pointer-events: none;
+}
+.hero-sparkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+  text-shadow: 0 0 12px rgba(255, 224, 130, 0.85);
+}
+
+/* Ornamen pemisah */
+.orn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 56rem;
+  margin: 0 auto;
+  color: #e8c36a;
+  position: relative;
+  z-index: 10;
+}
+.orn::before, .orn::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 195, 106, 0.65), transparent);
+}
+
+/* ========== BAGIAN 1: KISAH ========== */
+.kisah-band {
+  background:
+    radial-gradient(900px 360px at 50% 50%, rgba(22, 54, 92, 0.38), transparent 75%),
+    linear-gradient(180deg, #081528 0%, #0b1e38 50%, #081528 100%);
+}
+.kisah-deco-left {
+  position: absolute;
+  left: max(-2rem, calc(50% - 43rem));
+  top: 50%;
+  transform: translateY(-50%);
+  width: 21rem;
+  height: 21rem;
+  object-fit: contain;
+  opacity: 0.92;
+}
+.kisah-deco-right {
+  position: absolute;
+  right: max(-2rem, calc(50% - 43rem));
+  top: 50%;
+  transform: translateY(-50%);
+  width: 21rem;
+  height: 21rem;
+  object-fit: contain;
+  opacity: 0.92;
+}
+
+/* Cerita: drop cap emas */
+.story p:first-child::first-letter,
+.story p:nth-child(2)::first-letter {
+  font-family: 'Cinzel Decorative', serif;
+  font-weight: 700;
+  float: left;
+  font-size: 3.35rem;
+  line-height: 0.84;
+  padding: 0.25rem 0.55rem 0 0;
+  color: #e8c36a;
+  text-shadow: 0 2px 12px rgba(232, 195, 106, 0.35);
+}
+
+/* ========== BAGIAN 2: SOAL ========== */
+.soal-section {
+  background:
+    radial-gradient(950px 550px at 50% 18%, rgba(26, 62, 106, 0.32), transparent 72%),
+    linear-gradient(180deg, #081528 0%, #0c213c 52%, #061124 100%);
+}
+.soal-deco-left {
+  position: absolute;
+  left: max(-1.5rem, calc(50% - 44rem));
+  top: 5rem;
+  width: 19rem;
+  height: auto;
+  opacity: 0.92;
+}
+.soal-deco-right {
+  position: absolute;
+  right: max(-1.5rem, calc(50% - 44rem));
+  top: 7rem;
+  width: 19rem;
+  height: auto;
+  opacity: 0.94;
+}
+
+.err { margin-top: 0.5rem; font-size: 0.85rem; color: #ff9a9a; min-height: 0; }
+.err:empty { display: none; }
+.invalid-q .card-fantasy-dark,
+.invalid-q .card-fantasy-scroll {
+  box-shadow: 0 0 0 2px rgba(255, 120, 120, 0.9), 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+.invalid-name { box-shadow: 0 0 0 2px rgba(255, 120, 120, 0.9); }
+fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+
+/* honeypot */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ========== KARTU PILIHAN GANDA (DARK NAVY + ORNAMEN EMAS) ========== */
+.card-fantasy-dark {
+  position: relative;
+  margin-top: 1.15rem;
+  padding: 2.1rem 1.35rem 1.45rem;
+  border-radius: 14px;
+  background:
+    linear-gradient(155deg, rgba(16, 35, 66, 0.92), rgba(9, 21, 42, 0.96));
+  border: 1.5px solid rgba(232, 195, 106, 0.72);
+  box-shadow:
+    inset 0 0 0 4px rgba(10, 22, 44, 0.85),
+    inset 0 0 0 5px rgba(232, 195, 106, 0.32),
+    0 14px 30px rgba(2, 6, 16, 0.58);
+}
+.card-mc-bg::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  bottom: 0.5rem;
+  width: 9.5rem;
+  height: 9.5rem;
+  background: url('frame-pilihan.png') right 82% center / 210% auto no-repeat;
+  opacity: 0.16;
+  pointer-events: none;
+  border-radius: 50%;
+}
+@media (min-width: 640px) {
+  .card-fantasy-dark {
+    padding: 2.25rem 1.85rem 1.65rem;
+  }
+}
+
+/* Plakat judul di tengah atas kartu */
+.card-badge {
+  position: absolute;
+  top: -0.95rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.25rem 1.35rem;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: #f6dca0;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #13284b 0%, #09162d 100%);
+  border: 1.5px solid #e4ba5e;
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 190, 0.28);
+  z-index: 2;
+}
+
+.card-q-title {
+  display: block;
+  width: 100%;
+  font-family: 'Lora', serif;
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: #f7eed6;
+}
+@media (min-width: 640px) {
+  .card-q-title { font-size: 1.08rem; }
+}
+
+/* Tombol pilihan A, B, C, D */
+.opt-pill {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(7, 17, 36, 0.55);
+  border: 1px solid rgba(232, 195, 106, 0.24);
+  color: #efe3c4;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+.opt-pill:hover {
+  background: rgba(232, 195, 106, 0.14);
+  border-color: rgba(232, 195, 106, 0.65);
+}
+.opt-key {
+  flex-shrink: 0;
+  width: 1.55rem;
+  height: 1.55rem;
+  margin-top: 0.05rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: #e8c36a;
+  border: 1.5px solid rgba(232, 195, 106, 0.75);
+  background: rgba(10, 23, 48, 0.85);
+  transition: all 0.18s ease;
+}
+.opt-text {
+  font-size: 0.92rem;
+  line-height: 1.42;
+}
+.opt-pill:has(input:checked) {
+  background: linear-gradient(90deg, rgba(232, 188, 86, 0.28), rgba(232, 188, 86, 0.1));
+  border-color: #f3ca6b;
+  color: #fff8e4;
+  box-shadow: 0 0 16px rgba(232, 195, 106, 0.22);
+}
+.opt-pill:has(input:checked) .opt-key {
+  background: linear-gradient(180deg, #ffe285, #d99b26);
+  color: #1c1204;
+  border-color: #fff2be;
+}
+.opt-pill:has(input:focus-visible) {
+  outline: 2px solid #ffe082;
+  outline-offset: 2px;
+}
+
+/* ========== KARTU ISIAN SINGKAT (GULUNGAN PERKAMEN EMAS) ========== */
+.card-fantasy-scroll {
+  position: relative;
+  margin-top: 1.15rem;
+  padding: 2.2rem 1.85rem 1.55rem;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 45%, #ecd3a1 0%, #d8b578 65%, #c29a58 100%);
+  border: 1.5px solid #9e7130;
+  box-shadow:
+    inset 0 0 0 4px rgba(154, 110, 46, 0.25),
+    0 14px 30px rgba(2, 6, 16, 0.58);
+}
+/* Gulungan kiri & kanan khas scroll perkamen */
+.card-fantasy-scroll::before,
+.card-fantasy-scroll::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 16px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #9d6f30 0%, #e5c488 45%, #9a6b2b 100%);
+  border: 1px solid #78501c;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+.card-fantasy-scroll::before { left: -7px; }
+.card-fantasy-scroll::after { right: -7px; }
+
+@media (min-width: 640px) {
+  .card-fantasy-scroll {
+    padding: 2.35rem 2.4rem 1.7rem;
+  }
+  .card-fantasy-scroll::before,
+  .card-fantasy-scroll::after {
+    width: 20px;
+  }
+  .card-fantasy-scroll::before { left: -9px; }
+  .card-fantasy-scroll::after { right: -9px; }
+}
+
+.scroll-q-title {
+  display: block;
+  width: 100%;
+  font-family: 'Lora', serif;
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.48;
+  color: #36220c;
+}
+@media (min-width: 640px) {
+  .scroll-q-title { font-size: 1.08rem; }
+}
+
+.scroll-input-wrap {
+  border-radius: 8px;
+  background: rgba(126, 88, 38, 0.26);
+  border: 1px solid rgba(118, 78, 28, 0.48);
+  box-shadow: inset 0 2px 6px rgba(62, 38, 12, 0.22);
+  padding: 0.65rem 0.85rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.scroll-input-wrap:focus-within {
+  border-color: #7c4e14;
+  box-shadow: inset 0 2px 6px rgba(62, 38, 12, 0.22), 0 0 0 2px rgba(152, 102, 32, 0.35);
+}
+.scroll-input-wrap textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 3.1rem;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-family: 'Lora', serif;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: #2c1a08;
+}
+.scroll-input-wrap textarea::placeholder {
+  color: rgba(58, 36, 12, 0.58);
+  font-style: italic;
+}
+
+/* ========== TOMBOL KIRIM EMAS ========== */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 24rem;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-size: 0.92rem;
+  color: #241502;
+  padding: 0.95rem 1.85rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #ffe58f 0%, #e5b13a 55%, #c78b1e 100%);
+  border: 1.5px solid #fff3c4;
+  box-shadow:
+    0 0 0 3px rgba(232, 195, 106, 0.24),
+    0 0 26px rgba(255, 204, 88, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+  cursor: pointer;
+}
+.btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 4px rgba(232, 195, 106, 0.35),
+    0 0 34px rgba(255, 204, 88, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.btn-gold:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+.btn-sparkle {
+  font-size: 0.8rem;
+  color: #5c3a04;
+}
+
+.btn-ghost {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 9999px;
+  color: #e8c36a;
+  border: 1px solid rgba(232, 195, 106, 0.6);
+  cursor: pointer;
+  background: rgba(6, 17, 36, 0.7);
+}
+.btn-ghost:hover {
+  background: #e8c36a;
+  color: #061124;
+}
+
+/* Animasi bintang */
+.twinkle { animation: twinkle 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.65; transform: scale(0.92); } }
+.star-dot { animation: tw 3s ease-in-out infinite; }
+@keyframes tw { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.25; } }
+
+/* Muncul saat scroll */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Popup */
+.modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal[hidden] { display: none; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(2, 5, 18, 0.82); backdrop-filter: blur(4px); animation: fade 0.25s ease; }
+.modal-panel {
+  position: relative; max-height: 100%; overflow: auto; width: min(92vw, 460px);
+  background: #0b1c38; border: 1px solid rgba(232, 195, 106, 0.55); border-radius: 14px; padding: 1.15rem;
+  box-shadow: 0 0 60px rgba(255, 200, 80, 0.25); animation: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.modal-panel img { max-width: 100%; max-height: 58svh; width: auto; height: auto; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.88) translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
