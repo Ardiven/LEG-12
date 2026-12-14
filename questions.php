@@ -1,49 +1,36 @@
 <?php
-// Daftar soal. Dipakai oleh index.php (tampilan) dan submit.php (validasi).
-// type   : 'mc' = pilihan ganda, 'short' = isian singkat (kolom jawab berbentuk gulungan scroll)
-// correct: kunci jawaban untuk 'mc' (opsional, hanya disimpan ke database, tidak ditampilkan ke peserta)
+// Daftar soal perbaikan kompas. Dipakai oleh index.php (tampilan) dan submit.php (validasi).
 return [
-    1 => [
-        'type' => 'mc',
-        'text' => 'Apa tanda navigasi utama yang harus diikuti ketika badai mengaburkan pandangan?',
-        'options' => [
-            'a' => 'Cahaya jarum di tebing karang',
-            'b' => 'North Star (Bintang Utara Sejati)',
-            'c' => 'Kilauan kapal lain di kejauhan',
-            'd' => 'Arus pusaran laut',
-        ],
-        'correct' => 'b',
+    [
+        'no_label' => '1',
+        'field' => 'q1',
+        'db_no' => 1,
+        'db_key' => null,
+        'text' => 'Kalau suatu hari nanti perjalanan hidupmu di dunia ini selesai, kamu ingin dikenal sebagai orang yang seperti apa?',
+        'placeholder' => 'Tuliskan jawaban singkatmu di sini...',
     ],
-    2 => [
-        'type' => 'short',
-        'text' => 'Siapa yang memedomani kapal kuning menuju bintang sejati?',
-        'placeholder' => 'Ketik jawabanmu di sini...',
+    [
+        'no_label' => '2a',
+        'field' => 'q2a',
+        'db_no' => 2,
+        'db_key' => 'a',
+        'text' => 'Kenapa hal itu begitu berarti buatmu?',
+        'placeholder' => 'Tuliskan jawaban singkatmu di sini...',
     ],
-    3 => [
-        'type' => 'mc',
-        'text' => 'Mengapa kapal-kapal lain tersesat dan berbelok ke arah pusaran laut?',
-        'options' => [
-            'a' => 'Karena mengikuti petunjuk peta',
-            'b' => 'Tergiur kilau palsu, layar HP, dan medali emas',
-            'c' => 'Terbawa angin buritan',
-            'd' => 'Kehabisan bahan bakar',
-        ],
-        'correct' => 'b',
+    [
+        'no_label' => '2b',
+        'field' => 'q2b',
+        'db_no' => 3,
+        'db_key' => 'b',
+        'text' => 'Dan seandainya sampai akhir hidup hal itu tidak tercapai, apa dampak atau perasaan terbesar yang muncul di hatimu?',
+        'placeholder' => 'Tuliskan jawaban singkatmu di sini...',
     ],
-    4 => [
-        'type' => 'short',
-        'text' => 'Bahaya apa yang menyamar dengan warna-warni menarik di tepi karang?',
+    [
+        'no_label' => '3',
+        'field' => 'q3',
+        'db_no' => 4,
+        'db_key' => null,
+        'text' => 'Menurutmu, apakah pencapaian tersebut sudah cukup untuk membuat hidupmu puas dan utuh?',
         'placeholder' => 'Tuliskan jawabanmu di sini...',
-    ],
-    5 => [
-        'type' => 'mc',
-        'text' => 'Ke mana arah akhir yang dituju oleh pelayaran True East?',
-        'options' => [
-            'a' => 'Pusat Pusaran Laut',
-            'b' => 'Pulau Fatamorgana',
-            'c' => 'Cahaya North Star (True East)',
-            'd' => 'Kembali ke Pelabuhan Asal',
-        ],
-        'correct' => 'c',
     ],
 ];

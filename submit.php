@@ -28,39 +28,42 @@ if (!empty($_POST['website'])) {
 
 $questions = require __DIR__ . '/questions.php';
 
-// Nama
+// Nama (opsional; default 'Sailor' jika tidak ada kolom nama)
 $name = trim((string)($_POST['name'] ?? ''));
-$len = mb_strlen($name);
-if ($len < 1 || $len > 80) {
-    respond(['ok' => false, 'field' => 'name', 'message' => 'Isi nama pelaut (maksimal 80 karakter).'], 422);
+if ($name === '') {
+    $name = 'Sailor';
+} elseif (mb_strlen($name) > 80) {
+    $name = mb_substr($name, 0, 80);
 }
 
-// Jawaban
-$rows = [];
-foreach ($questions as $no => $q) {
-    $raw = $_POST['q' . $no] ?? '';
+function readShortAnswer(string $field, string $label): string
+{
+    $raw = $_POST[$field] ?? '';
     if (!is_string($raw)) {
         $raw = '';
     }
     $raw = trim($raw);
-
-    if ($q['type'] === 'mc') {
-        if (!isset($q['options'][$raw])) {
-            respond(['ok' => false, 'field' => "q$no", 'message' => "Soal $no belum dijawab."], 422);
-        }
-        $rows[] = [
-            'no'      => $no,
-            'key'     => $raw,
-            'text'    => $q['options'][$raw],
-            'correct' => isset($q['correct']) ? (int)($q['correct'] === $raw) : null,
-        ];
-    } else {
-        $l = mb_strlen($raw);
-        if ($l < 1 || $l > 300) {
-            respond(['ok' => false, 'field' => "q$no", 'message' => "Soal $no: isi jawaban (maksimal 300 karakter)."], 422);
-        }
-        $rows[] = ['no' => $no, 'key' => null, 'text' => $raw, 'correct' => null];
+    $len = mb_strlen($raw);
+    if ($len < 1 || $len > 300) {
+        respond([
+            'ok' => false,
+            'field' => $field,
+            'message' => "$label: wajib diisi (maksimal 300 karakter).",
+        ], 422);
     }
+    return $raw;
+}
+
+// Validasi semua soal (wajib diisi)
+$rows = [];
+foreach ($questions as $q) {
+    $ans = readShortAnswer($q['field'], 'Soal ' . $q['no_label']);
+    $rows[] = [
+        'no'      => $q['db_no'],
+        'key'     => $q['db_key'],
+        'text'    => $ans,
+        'correct' => null,
+    ];
 }
 
 try {
@@ -87,4 +90,4 @@ try {
     respond(['ok' => false, 'message' => 'Server sedang bermasalah. Coba lagi sebentar lagi.'], 500);
 }
 
-respond(['ok' => true]);
+respond(['ok' => true, 'redirect' => 'result.php']);

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  // ---------- Partikel bintang halus di hero ----------
+  // ---------- Partikel bintang halus di hero & result ----------
   var g = document.getElementById('stars');
   if (g) {
     var ns = 'http://www.w3.org/2000/svg', seed = 7;
@@ -21,30 +21,108 @@
     }
   }
 
-  // ---------- Muncul saat scroll ----------
+  // ---------- Intro Popup (Hopes) + Auto-scroll ke Gear Check ----------
+  var introModal = document.getElementById('intro-modal');
+  var introBtn = document.getElementById('intro-next-btn');
+  var gearsSection = document.getElementById('gears');
+
+  function scrollToGears() {
+    if (!gearsSection) return;
+    requestAnimationFrame(function () {
+      gearsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  if (introModal && introBtn) {
+    var introClosed = false;
+    document.body.style.overflow = 'hidden';
+
+    var closeIntroModal = function () {
+      if (introClosed) return;
+      introClosed = true;
+      clearTimeout(autoCloseTimer);
+      introModal.classList.add('is-closing');
+      setTimeout(function () {
+        introModal.hidden = true;
+        document.body.style.overflow = '';
+        scrollToGears();
+      }, 450);
+    };
+
+    var autoCloseTimer = setTimeout(closeIntroModal, 3000);
+
+    introBtn.addEventListener('click', closeIntroModal);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !introModal.hidden) closeIntroModal();
+    });
+  }
+
+  // ---------- Animasi berurutan Gear Check ----------
+  var gearsGrid = document.getElementById('gears-grid');
+  var gearTransition = document.getElementById('gear-transition');
+  if (gearsGrid) {
+    var gearsStarted = false;
+    var runGearSequence = function () {
+      if (gearsStarted) return;
+      gearsStarted = true;
+      var g1 = gearsGrid.querySelector('[data-gear="1"]');
+      var g2 = gearsGrid.querySelector('[data-gear="2"]');
+      var g3 = gearsGrid.querySelector('[data-gear="3"]');
+
+      setTimeout(function () { if (g1) g1.classList.add('is-visible'); }, 150);
+      setTimeout(function () { if (g1) g1.classList.add('is-checked'); }, 650);
+
+      setTimeout(function () { if (g2) g2.classList.add('is-visible'); }, 1200);
+      setTimeout(function () { if (g2) g2.classList.add('is-checked'); }, 1700);
+
+      setTimeout(function () { if (g3) g3.classList.add('is-visible'); }, 2250);
+      setTimeout(function () { if (g3) g3.classList.add('is-checked', 'is-broken'); }, 2800);
+
+      setTimeout(function () {
+        if (gearTransition) gearTransition.classList.add('is-visible');
+      }, 3400);
+    };
+
+    if ('IntersectionObserver' in window) {
+      var gearObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            runGearSequence();
+            gearObserver.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      gearObserver.observe(gearsGrid);
+    } else {
+      runGearSequence();
+    }
+  }
+
+  // ---------- Muncul saat scroll (soal) ----------
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.05 });
     items.forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // ---------- Form ----------
+  // ---------- Form 3 Pertanyaan ----------
   var form = document.getElementById('quiz');
+  if (!form) return;
+
   var btn = document.getElementById('submit-btn');
   var msg = document.getElementById('form-msg');
-  var modal = document.getElementById('poster-modal');
-  var lastFocus = null;
+  var requiredFields = ['q1', 'q2a', 'q2b', 'q3'];
 
   function clearErrors() {
     form.querySelectorAll('[data-err]').forEach(function (p) { p.textContent = ''; });
     form.querySelectorAll('.invalid-q').forEach(function (n) { n.classList.remove('invalid-q'); });
-    document.getElementById('name').classList.remove('invalid-name');
     msg.textContent = '';
     msg.className = 'mt-4 text-sm min-h-[1.25rem]';
   }
@@ -52,35 +130,26 @@
   function showError(field, text) {
     var p = form.querySelector('[data-err="' + field + '"]');
     if (p) p.textContent = text;
-    if (field === 'name') {
-      var n = document.getElementById('name');
-      n.classList.add('invalid-name');
-      n.focus();
-    } else {
-      var fs = form.querySelector('[data-q="' + field + '"]');
+    var el = form.elements[field];
+    if (el) {
+      var fs = el.closest('fieldset');
       if (fs) {
-        fs.classList.add('invalid-q');
-        fs.classList.add('in');
-        fs.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        fs.classList.add('invalid-q', 'in');
       }
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.focus({ preventScroll: true });
     }
   }
 
   function validate() {
-    var name = form.elements['name'].value.trim();
-    if (!name) { showError('name', 'Isi nama pelaut dulu ya.'); return false; }
-    var qs = form.querySelectorAll('[data-q]');
-    for (var i = 0; i < qs.length; i++) {
-      var key = qs[i].getAttribute('data-q');
-      var no = key.slice(1);
-      var radios = qs[i].querySelectorAll('input[type=radio]');
-      var ok;
-      if (radios.length) {
-        ok = Array.prototype.some.call(radios, function (r) { return r.checked; });
-      } else {
-        ok = form.elements[key].value.trim().length > 0;
+    for (var i = 0; i < requiredFields.length; i++) {
+      var key = requiredFields[i];
+      var el = form.elements[key];
+      if (!el || el.value.trim().length === 0) {
+        var label = key.replace('q', 'Pertanyaan ');
+        showError(key, label + ' wajib diisi.');
+        return false;
       }
-      if (!ok) { showError(key, 'Soal ' + no + ' belum dijawab.'); return false; }
     }
     return true;
   }
@@ -100,8 +169,7 @@
       })
       .then(function (r) {
         if (r.data && r.data.ok) {
-          form.reset();
-          openModal();
+          window.location.href = r.data.redirect || 'result.php';
         } else {
           var d = r.data || {};
           if (d.field) showError(d.field, d.message || 'Jawaban belum lengkap.');
@@ -114,34 +182,7 @@
       })
       .finally(function () {
         btn.disabled = false;
-        if (labelSpan) labelSpan.textContent = 'KIRIM JAWABAN PELAYARAN';
+        if (labelSpan) labelSpan.textContent = 'SUBMIT JAWABAN';
       });
-  });
-
-  // ---------- Popup poster ----------
-  function openModal() {
-    lastFocus = document.activeElement;
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    document.getElementById('modal-close').focus();
-  }
-  function closeModal() {
-    modal.hidden = true;
-    document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  modal.addEventListener('click', function (e) {
-    if (e.target.hasAttribute('data-close')) closeModal();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (modal.hidden) return;
-    if (e.key === 'Escape') { closeModal(); return; }
-    if (e.key === 'Tab') {
-      var f = modal.querySelectorAll('a[href], button');
-      if (!f.length) return;
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
   });
 })();
