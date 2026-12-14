@@ -37,7 +37,7 @@ function e(string $s): string
       }
     };
   </script>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=<?= filemtime(__DIR__ . '/assets/style.css') ?>">
 </head>
 
 <body class="bg-night text-parch font-body antialiased selection:bg-gold/30 selection:text-goldbright min-h-screen flex flex-col">
@@ -71,7 +71,7 @@ function e(string $s): string
     TRUE EAST © 2026 · Navigasi Jiwa Sejati
   </footer>
 
-  <script src="assets/app.js"></script>
+  <script src="assets/app.js?v=<?= filemtime(__DIR__ . '/assets/app.js') ?>"></script>
 </body>
 
 </html>
