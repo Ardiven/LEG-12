@@ -55,7 +55,7 @@ function e(string $s): string
     <div class="modal-panel intro-panel">
       <div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-6">
         <div class="intro-character-wrap shrink-0">
-          <img src="assets/hopes-character.jpg" alt="Karakter Hopes" class="intro-character">
+          <img src="assets/hopes-character.png" alt="Karakter Hopes" class="intro-character">
         </div>
         <div class="text-center sm:text-left">
           <p id="intro-text" class="intro-caption text-base sm:text-lg leading-relaxed text-parch font-medium">
