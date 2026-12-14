@@ -50,7 +50,7 @@ function e(string $s): string
 <body class="bg-night text-parch font-body antialiased selection:bg-gold/30 selection:text-goldbright">
 
   <!-- NAVBAR -->
-  <header class="fixed top-0 inset-x-0 z-40 bg-[#061124]/85 backdrop-blur-md border-b border-gold/25">
+  <!-- <header class="fixed top-0 inset-x-0 z-40 bg-[#061124]/85 backdrop-blur-md border-b border-gold/25">
     <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 h-14" aria-label="Navigasi utama">
       <a href="#beranda" class="font-title font-bold tracking-[.18em] text-gold text-sm sm:text-base hover:text-goldbright transition">TRUE EAST</a>
       <div class="hidden md:flex items-center gap-7 text-sm text-parch/85">
@@ -61,12 +61,12 @@ function e(string $s): string
       </div>
       <a href="#soal" class="text-[11px] sm:text-xs font-title font-semibold tracking-[.14em] px-3.5 py-1.5 rounded border border-gold/60 bg-navy/70 text-gold hover:bg-gold hover:text-night transition">IKUTI PELAYARAN</a>
     </nav>
-  </header>
+  </header> -->
 
   <main>
     <!-- HERO -->
-    <section id="beranda" class="hero-section relative overflow-hidden bg-[#061124] min-h-[640px] h-[92svh] sm:h-[88vh] sm:max-h-[840px]">
-      <img src="assets/hero-bg.jpg" alt="Perahu kertas kuning berlayar mengikuti jalur cahaya menuju North Star di tengah pusaran laut dan jamur bercahaya" class="hero-art">
+    <section id="beranda" class="hero-section relative overflow-hidden bg-[#061124] md:h-[92svh] min-h-[35vh] sm:max-h-[840px]">
+      <img src="assets/hero-bg.jpeg" alt="Perahu kertas kuning berlayar mengikuti jalur cahaya menuju North Star di tengah pusaran laut dan jamur bercahaya" class="hero-art">
       <div class="hero-vignette" aria-hidden="true"></div>
 
       <!-- Partikel bintang halus -->
@@ -75,7 +75,7 @@ function e(string $s): string
       </svg>
 
       <!-- Teks Hero (tanpa banner tanggal/tempat) -->
-      <div class="relative z-10 text-center pt-24 sm:pt-28 px-4 max-w-4xl mx-auto">
+      <!-- <div class="relative z-10 text-center pt-24 sm:pt-28 px-4 max-w-4xl mx-auto">
         <div class="inline-flex items-center justify-center gap-2 sm:gap-4">
           <span class="hero-sparkle text-goldbright text-lg sm:text-2xl" aria-hidden="true">✦</span>
           <h1 class="font-display font-black text-[2.45rem] leading-none min-[380px]:text-5xl sm:text-7xl md:text-[5.25rem] tracking-wide sm:tracking-wider gold-text">TRUE EAST</h1>
@@ -84,7 +84,7 @@ function e(string $s): string
         <p class="mt-3 font-title font-bold tracking-[.22em] sm:tracking-[.32em] text-goldbright/95 text-xs min-[380px]:text-sm sm:text-base md:text-lg drop-shadow-[0_2px_10px_rgba(4,10,24,0.9)]">
           DI MANA ARAH SEJATIMU?
         </p>
-      </div>
+      </div> -->
 
       <div class="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-[#081528] via-[#081528]/70 to-transparent pointer-events-none"></div>
     </section>
@@ -145,28 +145,31 @@ function e(string $s): string
           <?php foreach ($questions as $no => $q): ?>
             <fieldset class="reveal" data-q="q<?= $no ?>">
               <?php if ($q['type'] === 'mc'): ?>
-                <div class="card-fantasy-dark card-mc-bg">
-                  <div class="card-badge" aria-hidden="true">Pilihan Ganda</div>
-                  <legend class="card-q-title"><?= $no ?>. <?= e($q['text']) ?></legend>
-
-                  <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3" role="radiogroup" aria-label="Pilihan jawaban soal <?= $no ?>">
-                    <?php foreach ($q['options'] as $key => $label): ?>
-                      <label class="opt-pill">
-                        <input type="radio" name="q<?= $no ?>" value="<?= e($key) ?>" class="sr-only" required>
-                        <span class="opt-key" aria-hidden="true"><?= strtoupper(e($key)) ?></span>
-                        <span class="opt-text"><?= e($label) ?></span>
-                      </label>
-                    <?php endforeach; ?>
+                <div class="card-pilihan-frame">
+                  <img src="assets/frame-pilihan.png" alt="" aria-hidden="true" class="pilihan-bg-art hidden sm:block">
+                  <div class="pilihan-mobile-banner sm:hidden" aria-hidden="true">PILIHAN GANDA</div>
+                  <div class="pilihan-content">
+                    <legend class="pilihan-q-title"><?= $no ?>. <?= e($q['text']) ?></legend>
+                    <div class="pilihan-options" role="radiogroup" aria-label="Pilihan jawaban soal <?= $no ?>">
+                      <?php foreach ($q['options'] as $key => $label): ?>
+                        <label class="pilihan-row">
+                          <input type="radio" name="q<?= $no ?>" value="<?= e($key) ?>" class="sr-only" required>
+                          <span class="pilihan-key" aria-hidden="true"><?= strtoupper(e($key)) ?>.</span>
+                          <span class="pilihan-text"><?= e($label) ?></span>
+                        </label>
+                      <?php endforeach; ?>
+                    </div>
                   </div>
                 </div>
               <?php else: ?>
-                <div class="card-fantasy-scroll">
-                  <div class="card-badge" aria-hidden="true">Isian Singkat</div>
-                  <legend class="scroll-q-title"><?= $no ?>. <?= e($q['text']) ?></legend>
-
-                  <div class="scroll-input-wrap mt-3">
-                    <textarea name="q<?= $no ?>" rows="2" maxlength="300" required aria-label="Jawaban soal <?= $no ?>"
-                      placeholder="<?= e($q['placeholder']) ?>"></textarea>
+                <div class="card-scroll-frame">
+                  <img src="assets/frame-scroll.png" alt="" aria-hidden="true" class="scroll-bg-art">
+                  <div class="scroll-content">
+                    <legend class="scroll-q-title"><?= $no ?>. <?= e($q['text']) ?></legend>
+                    <div class="scroll-input-wrap">
+                      <textarea name="q<?= $no ?>" rows="2" maxlength="300" required aria-label="Jawaban soal <?= $no ?>"
+                        placeholder="<?= e($q['placeholder']) ?>"></textarea>
+                    </div>
                   </div>
                 </div>
               <?php endif; ?>
