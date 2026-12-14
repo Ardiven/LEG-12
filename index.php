@@ -111,13 +111,13 @@ function e(string $s): string
           </span>
         </h2>
 
-        <div id="gears-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+        <div id="gears-grid" class="mt-8 sm:mt-10 grid grid-cols-3 gap-2 sm:gap-8 items-start">
           <!-- Barang 1: Teropong -->
           <div class="gear-card" data-gear="1">
             <div class="gear-icon-wrap">
               <img src="assets/gear-teropong.png" alt="Teropong" class="gear-img">
             </div>
-            <h3 class="mt-4 font-title font-bold text-lg text-parch tracking-wider">Teropong</h3>
+            <h3 class="mt-2.5 sm:mt-4 font-title font-bold text-xs sm:text-lg text-parch tracking-wider">Teropong</h3>
             <div class="gear-status gear-status-ok" aria-label="Status teropong: checked">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.25 7.25a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42L8.75 11.836l6.54-6.546a1 1 0 011.414 0z" clip-rule="evenodd" />
@@ -131,7 +131,7 @@ function e(string $s): string
             <div class="gear-icon-wrap">
               <img src="assets/gear-peta.png" alt="Peta" class="gear-img">
             </div>
-            <h3 class="mt-4 font-title font-bold text-lg text-parch tracking-wider">Peta</h3>
+            <h3 class="mt-2.5 sm:mt-4 font-title font-bold text-xs sm:text-lg text-parch tracking-wider">Peta</h3>
             <div class="gear-status gear-status-ok" aria-label="Status peta: checked">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.25 7.25a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42L8.75 11.836l6.54-6.546a1 1 0 011.414 0z" clip-rule="evenodd" />
@@ -145,7 +145,7 @@ function e(string $s): string
             <div class="gear-icon-wrap gear-icon-broken">
               <img src="assets/gear-kompas.png" alt="Kompas" class="gear-img">
             </div>
-            <h3 class="mt-4 font-title font-bold text-lg text-parch tracking-wider">Kompas</h3>
+            <h3 class="mt-2.5 sm:mt-4 font-title font-bold text-xs sm:text-lg text-parch tracking-wider">Kompas</h3>
             <div class="gear-status gear-status-err" aria-label="Status kompas: error atau rusak">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
