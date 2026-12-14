@@ -134,13 +134,13 @@ function e(string $s): string
           <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
           <!-- Identitas Pelaut -->
-          <div class="reveal card-fantasy-dark">
+          <!-- <div class="reveal card-fantasy-dark">
             <div class="card-badge" aria-hidden="true">Identitas Pelaut</div>
             <label for="name" class="block font-semibold text-base sm:text-[17px] text-parch mb-3">Siapa namamu?</label>
             <input id="name" name="name" type="text" maxlength="80" required placeholder="Tulis namamu di sini..."
               class="w-full rounded-lg bg-[#071326]/90 border border-gold/45 px-4 py-3 text-parch placeholder-parch/45 focus:outline-none focus:border-goldbright focus:ring-2 focus:ring-gold/40 transition">
             <p class="err" data-err="name"></p>
-          </div>
+          </div> -->
 
           <?php foreach ($questions as $no => $q): ?>
             <fieldset class="reveal" data-q="q<?= $no ?>">
