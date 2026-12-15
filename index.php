@@ -1,5 +1,9 @@
 <?php
 session_start();
+if (empty($_SESSION['username']) && empty($_SESSION['guest'])) {
+  header('Location: login.php');
+  exit;
+}
 if (empty($_SESSION['csrf'])) {
   $_SESSION['csrf'] = bin2hex(random_bytes(32));
 }
@@ -218,6 +222,17 @@ function e(string $s): string
   <footer class="border-t border-gold/25 bg-[#050d1c] py-6 text-center text-xs tracking-widest text-parch/65">
     TRUE EAST © 2026 · Navigasi Jiwa Sejati
   </footer>
+
+  <!-- POPUP POSTER LE 12 -->
+  <div id="poster-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel poster-only-panel" role="dialog" aria-modal="true" aria-labelledby="poster-title" tabindex="-1">
+      <p id="poster-title" class="font-title font-semibold text-goldbright text-sm sm:text-lg text-center leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] px-2">
+        Let’s see whether we can sail safely through the waves and find the true direction together.
+      </p>
+      <img src="assets/poster-le12.jpg" alt="Poster LE 12" class="mt-4 block mx-auto rounded-lg shadow-2xl">
+    </div>
+  </div>
 
   <script src="assets/app.js?v=<?= filemtime(__DIR__ . '/assets/app.js') ?>"></script>
 </body>

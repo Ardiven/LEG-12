@@ -894,6 +894,20 @@ fieldset {
   height: auto;
 }
 
+.modal-panel.poster-only-panel {
+  width: min(92vw, 520px);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.modal-panel.poster-only-panel img {
+  max-height: 76svh;
+}
+
 @keyframes fade {
   from {
     opacity: 0;

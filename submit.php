@@ -15,6 +15,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond(['ok' => false, 'message' => 'Metode tidak diizinkan.'], 405);
 }
 
+if (empty($_SESSION['username']) && empty($_SESSION['guest'])) {
+    respond(['ok' => false, 'message' => 'Sesi login tidak ditemukan. Silakan login terlebih dahulu.'], 401);
+}
+
 // CSRF
 $token = $_POST['csrf'] ?? '';
 if (!is_string($token) || empty($_SESSION['csrf']) || !hash_equals($_SESSION['csrf'], $token)) {
@@ -28,8 +32,8 @@ if (!empty($_POST['website'])) {
 
 $questions = require __DIR__ . '/questions.php';
 
-// Nama (opsional; default 'Sailor' jika tidak ada kolom nama)
-$name = trim((string)($_POST['name'] ?? ''));
+// Nama (ambil dari sesi login jika tersedia; default 'Sailor')
+$name = trim((string)($_POST['name'] ?? ($_SESSION['username'] ?? ($_SESSION['guest'] ?? ''))));
 if ($name === '') {
     $name = 'Sailor';
 } elseif (mb_strlen($name) > 80) {

@@ -118,7 +118,45 @@
 
   var btn = document.getElementById('submit-btn');
   var msg = document.getElementById('form-msg');
+  var posterModal = document.getElementById('poster-modal');
+  var posterPanel = posterModal ? posterModal.querySelector('.modal-panel') : null;
+  var lastFocus = null;
   var requiredFields = ['q1', 'q2a', 'q2b', 'q3'];
+
+  function openPosterModal() {
+    if (!posterModal) {
+      window.location.href = 'result.php';
+      return;
+    }
+    lastFocus = document.activeElement;
+    posterModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (posterPanel) posterPanel.focus();
+  }
+
+  function closePosterModal() {
+    if (!posterModal) return;
+    posterModal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  if (posterModal) {
+    posterModal.addEventListener('click', function (e) {
+      if (e.target.hasAttribute('data-close')) closePosterModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (posterModal.hidden) return;
+      if (e.key === 'Escape') { closePosterModal(); return; }
+      if (e.key === 'Tab') {
+        var f = posterModal.querySelectorAll('a[href], button');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
 
   function clearErrors() {
     form.querySelectorAll('[data-err]').forEach(function (p) { p.textContent = ''; });
@@ -169,7 +207,8 @@
       })
       .then(function (r) {
         if (r.data && r.data.ok) {
-          window.location.href = r.data.redirect || 'result.php';
+          form.reset();
+          openPosterModal();
         } else {
           var d = r.data || {};
           if (d.field) showError(d.field, d.message || 'Jawaban belum lengkap.');

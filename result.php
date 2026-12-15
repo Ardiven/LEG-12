@@ -1,4 +1,10 @@
 <?php
+session_start();
+if (empty($_SESSION['username']) && empty($_SESSION['guest'])) {
+  header('Location: login.php');
+  exit;
+}
+
 function e(string $s): string
 {
   return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
