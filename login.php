@@ -19,7 +19,7 @@ $errorMessage = '';
 if ($wrong === '1') {
   $errorMessage = 'Username/NRP atau password salah. Silakan periksa kembali.';
 } elseif ($wrong === '2') {
-  $errorMessage = 'Akun tidak memiliki akses sebagai Astor.';
+  $errorMessage = 'NRP tidak terdaftar sebagai peserta Life Enrichment Grace.';
 }
 ?>
 <!DOCTYPE html>
@@ -93,7 +93,7 @@ if ($wrong === '1') {
         <form action="check_login.php" method="POST" class="space-y-5" autocomplete="on">
           <div>
             <label for="username" class="block font-title text-xs tracking-[.12em] text-gold mb-2">
-              NRP / EMAIL
+              NRP
             </label>
             <input id="username" name="username" type="text" required value="<?= e($prefillUser) ?>"
               placeholder="Masukkan NRP atau email..."

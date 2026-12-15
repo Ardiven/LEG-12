@@ -60,7 +60,7 @@ function authentication_nrp($username, $password)
 }
 
 /**
- * Verifikasi hak akses astor di database
+ * Verifikasi hak akses maba (eelife) di database
  */
 function authentication_database($con, $username)
 {
@@ -70,7 +70,7 @@ function authentication_database($con, $username)
         return true;
     }
 
-    $stmt = mysqli_prepare($con, "SELECT COUNT(*) AS total FROM astor WHERE nrp = ?");
+    $stmt = mysqli_prepare($con, "SELECT COUNT(*) AS total FROM maba WHERE nrp = ?");
     mysqli_stmt_bind_param($stmt, "s", $username);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
@@ -80,7 +80,7 @@ function authentication_database($con, $username)
     return ($row && $row['total'] >= 1);
 }
 
-// Proses form login (selalu sebagai astor)
+// Proses form login (maba / eelife)
 if (isset($_POST['submit'])) {
     $username = strtolower(trim($_POST['username'] ?? ''));
     $password = $_POST['password'] ?? '';
@@ -88,12 +88,7 @@ if (isset($_POST['submit'])) {
     if (authentication_database($con, $username)) {
         if (authentication_nrp($username, $password) === 1 || (in_array($username, $dosen, true) && $password === 'godblessyou')) {
             $_SESSION['username'] = $username;
-            $_SESSION['jenis']    = 'astor';
-
-            $stmt = mysqli_prepare($con, "UPDATE astor SET last_acc = CURRENT_TIMESTAMP WHERE nrp = ?");
-            mysqli_stmt_bind_param($stmt, "s", $username);
-            mysqli_stmt_execute($stmt);
-            mysqli_stmt_close($stmt);
+            $_SESSION['jenis']    = 'eelife';
 
             header("Location: index.php");
             exit;
