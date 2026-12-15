@@ -227,7 +227,7 @@ function e(string $s): string
   <div id="poster-modal" class="modal" hidden>
     <div class="modal-backdrop" data-close></div>
     <div class="modal-panel poster-only-panel" role="dialog" aria-modal="true" aria-labelledby="poster-title" tabindex="-1">
-      <p id="poster-title" class="font-title font-semibold text-goldbright text-sm sm:text-lg text-center leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] px-2">
+      <p id="poster-title" class="font-title font-bold text-goldbright text-sm sm:text-lg text-center leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] px-2">
         Let’s see whether we can sail safely through the waves and find the true direction together.
       </p>
       <img src="assets/poster-le12.jpg" alt="Poster LE 12" class="mt-4 block mx-auto rounded-lg shadow-2xl">

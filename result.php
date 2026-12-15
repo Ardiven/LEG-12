@@ -56,7 +56,7 @@ function e(string $s): string
     <div class="relative z-10 max-w-2xl w-full mx-auto text-center result-enter">
       <div class="orn mb-6" aria-hidden="true"><span>✦</span></div>
 
-      <p class="font-title font-semibold text-lg sm:text-2xl text-goldbright leading-relaxed drop-shadow-[0_2px_14px_rgba(255,204,88,0.35)] px-2">
+      <p class="font-title font-bold text-lg sm:text-2xl text-goldbright leading-relaxed drop-shadow-[0_2px_14px_rgba(255,204,88,0.35)] px-2">
         Let’s see whether we can sail safely through the waves and find the true direction together.
       </p>
 
