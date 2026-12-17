@@ -207,7 +207,7 @@
     var labelSpan = btn.querySelector('span:nth-child(2)');
     if (labelSpan) labelSpan.textContent = 'MENGIRIM...';
 
-    fetch('tes.php', { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
+    fetch('submit.php', { method: 'POST', body: new URLSearchParams(new FormData(form)), credentials: 'same-origin' })
       .then(function (res) {
         return res.json().then(function (data) { return { status: res.status, data: data }; });
       })
