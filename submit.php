@@ -32,12 +32,10 @@ if (!empty($_POST['website'])) {
 
 $questions = require __DIR__ . '/questions.php';
 
-// Nama (ambil dari sesi login jika tersedia; default 'Sailor')
-$name = trim((string)($_POST['name'] ?? ($_SESSION['username'] ?? ($_SESSION['guest'] ?? ''))));
-if ($name === '') {
-    $name = 'Sailor';
-} elseif (mb_strlen($name) > 80) {
-    $name = mb_substr($name, 0, 80);
+// Identitas submission wajib berasal dari sesi login (NRP), bukan dari POST.
+$name = trim((string)($_SESSION['username'] ?? $_SESSION['guest'] ?? ''));
+if ($name === '' || mb_strlen($name) > 80) {
+    respond(['ok' => false, 'message' => 'Identitas login tidak valid. Silakan login kembali.'], 401);
 }
 
 function readShortAnswer(string $field, string $label): string
@@ -74,6 +72,14 @@ try {
     require __DIR__ . '/db.php';
     $pdo = db();
     $pdo->beginTransaction();
+
+    // Cegah NRP yang sama mengirim submission lebih dari satu kali.
+    $check = $pdo->prepare('SELECT id FROM submissions WHERE name = ? ORDER BY id DESC LIMIT 1');
+    $check->execute([$name]);
+    if ($check->fetchColumn() !== false) {
+        $pdo->rollBack();
+        respond(['ok' => false, 'message' => 'Kamu sudah pernah mengirim jawaban. Muat ulang halaman untuk melihat jawabanmu.'], 409);
+    }
 
     $pdo->prepare('INSERT INTO submissions (name) VALUES (?)')->execute([$name]);
     $sid = (int)$pdo->lastInsertId();
