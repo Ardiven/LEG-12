@@ -207,7 +207,7 @@
     var labelSpan = btn.querySelector('span:nth-child(2)');
     if (labelSpan) labelSpan.textContent = 'MENGIRIM...';
 
-    fetch('submit.php', { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
+    fetch('tes.php', { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
       .then(function (res) {
         return res.json().then(function (data) { return { status: res.status, data: data }; });
       })
@@ -221,9 +221,10 @@
           else { msg.textContent = d.message || 'Gagal mengirim.'; msg.classList.add('text-red-300'); }
         }
       })
-      .catch(function () {
+      .catch(function (e) {
         msg.textContent = 'Koneksi bermasalah. Coba kirim lagi.';
         msg.classList.add('text-red-300');
+        console.log(e);
       })
       .finally(function () {
         btn.disabled = false;
