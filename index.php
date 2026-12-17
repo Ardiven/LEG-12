@@ -9,6 +9,33 @@ if (empty($_SESSION['csrf'])) {
 }
 $questions = require __DIR__ . '/questions.php';
 
+// Identitas mahasiswa selalu diambil dari sesi login, bukan dari input browser.
+$nrp = trim((string)($_SESSION['username'] ?? $_SESSION['guest'] ?? ''));
+$existingAnswers = [];
+$alreadySubmitted = false;
+
+require_once __DIR__ . '/db.php';
+$pdo = db();
+
+// Ambil submission terbaru milik NRP yang sedang login.
+$stmt = $pdo->prepare(
+  'SELECT id FROM submissions WHERE name = ? ORDER BY id DESC LIMIT 1'
+);
+$stmt->execute([$nrp]);
+$submissionId = $stmt->fetchColumn();
+
+if ($submissionId !== false) {
+  $alreadySubmitted = true;
+  $stmt = $pdo->prepare(
+    'SELECT question_no, answer_text FROM answers WHERE submission_id = ?'
+  );
+  $stmt->execute([(int)$submissionId]);
+
+  foreach ($stmt->fetchAll() as $answer) {
+    $existingAnswers[(int)$answer['question_no']] = (string)$answer['answer_text'];
+  }
+}
+
 function e(string $s): string
 {
   return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
@@ -51,7 +78,7 @@ function e(string $s): string
   <link rel="stylesheet" href="assets/style.css?v=<?= filemtime(__DIR__ . '/assets/style.css') ?>">
 </head>
 
-<body class="bg-night text-parch font-body antialiased selection:bg-gold/30 selection:text-goldbright">
+<body class="bg-night text-parch font-body antialiased selection:bg-gold/30 selection:text-goldbright" data-already-submitted="<?= $alreadySubmitted ? '1' : '0' ?>">
 
   <!-- POPUP INTRO HOPES -->
   <div id="intro-modal" class="modal intro-modal" role="dialog" aria-modal="true" aria-labelledby="intro-text">
@@ -63,11 +90,11 @@ function e(string $s): string
         </div>
         <div class="text-center sm:text-left">
           <p id="intro-text" class="intro-caption text-base sm:text-lg leading-relaxed text-parch font-medium">
-            Congratulations, Sailors! Kalian akan menuju dermaga terakhir Life Enrichment Grace.
+            <?= $alreadySubmitted ? 'Kamu sudah menyelesaikan refleksi. Mari lihat kembali jawabanmu.' : 'Congratulations, Sailors! Kalian akan menuju dermaga terakhir Life Enrichment Grace.' ?>
           </p>
           <div class="mt-4 flex justify-center sm:justify-start">
             <button type="button" id="intro-next-btn" class="btn-ghost">
-              Mulai Pelayaran ✦
+              <?= $alreadySubmitted ? 'Lihat Jawabanku ✦' : 'Mulai Pelayaran ✦' ?>
             </button>
           </div>
         </div>
@@ -179,9 +206,11 @@ function e(string $s): string
         <h2 class="font-title font-bold text-xl min-[380px]:text-2xl sm:text-[1.9rem] text-gold text-center tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
           PERBAIKI KOMPASMU
         </h2>
-        <p class="mt-2 text-center text-sm sm:text-base text-parch/80">Jawab seluruh 3 pertanyaan di bawah ini (semua wajib diisi)</p>
+        <p class="mt-2 text-center text-sm sm:text-base text-parch/80">
+          <?= $alreadySubmitted ? 'Berikut jawaban refleksi yang pernah kamu kirim.' : 'Jawab seluruh 3 pertanyaan di bawah ini (semua wajib diisi)' ?>
+        </p>
 
-        <form id="quiz" class="mt-10 space-y-9" novalidate autocomplete="off">
+        <form id="quiz" class="mt-10 space-y-9" novalidate autocomplete="off" data-readonly="<?= $alreadySubmitted ? '1' : '0' ?>">
           <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
           <!-- honeypot -->
           <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -196,9 +225,10 @@ function e(string $s): string
                 <img src="assets/scroll-paper.png" alt="" aria-hidden="true" class="scroll-bg-art">
                 <div class="scroll-content">
                   <div class="scroll-input-wrap">
-                    <textarea id="<?= e($q['field']) ?>" name="<?= e($q['field']) ?>" rows="3" maxlength="300" required
+                    <textarea id="<?= e($q['field']) ?>" name="<?= e($q['field']) ?>" rows="3" maxlength="300"
+                      <?= $alreadySubmitted ? 'readonly aria-readonly="true"' : 'required' ?>
                       aria-label="Jawaban soal <?= e($q['no_label']) ?>"
-                      placeholder="<?= e($q['placeholder']) ?>"></textarea>
+                      placeholder="<?= e($q['placeholder']) ?>"><?= e($existingAnswers[(int)$q['db_no']] ?? '') ?></textarea>
                   </div>
                   <p class="err err-dark" data-err="<?= e($q['field']) ?>"></p>
                 </div>
@@ -207,12 +237,17 @@ function e(string $s): string
           <?php endforeach; ?>
 
           <div class="text-center pt-3">
-            <button id="submit-btn" type="submit" class="btn-gold">
-              <span class="btn-sparkle" aria-hidden="true">✦</span>
-              <span>SUBMIT JAWABAN</span>
-              <span class="btn-sparkle" aria-hidden="true">✦</span>
-            </button>
-            <p id="form-msg" class="mt-4 text-sm min-h-[1.25rem]" role="status" aria-live="polite"></p>
+            <?php if (!$alreadySubmitted): ?>
+              <button id="submit-btn" type="submit" class="btn-gold">
+                <span class="btn-sparkle" aria-hidden="true">✦</span>
+                <span>SUBMIT JAWABAN</span>
+                <span class="btn-sparkle" aria-hidden="true">✦</span>
+              </button>
+              <p id="form-msg" class="mt-4 text-sm min-h-[1.25rem]" role="status" aria-live="polite"></p>
+            <?php else: ?>
+              <p class="font-title font-bold text-goldbright text-sm sm:text-base">✦ YOUR JOURNEY HAS BEEN RECORDED ✦</p>
+              <p class="mt-3 text-sm text-parch/80">Jawaban ini hanya bisa dilihat dan tidak dapat diubah.</p>
+            <?php endif; ?>
           </div>
         </form>
       </div>
