@@ -179,6 +179,9 @@
     }
   }
 
+  // Halaman read-only hanya menampilkan jawaban tersimpan; tidak memasang handler submit.
+  if (form.dataset.readonly === '1') return;
+
   function validate() {
     for (var i = 0; i < requiredFields.length; i++) {
       var key = requiredFields[i];
