@@ -25,11 +25,14 @@
   var introModal = document.getElementById('intro-modal');
   var introBtn = document.getElementById('intro-next-btn');
   var gearsSection = document.getElementById('gears');
+  var answersSection = document.getElementById('soal');
+  var alreadySubmitted = document.body.dataset.alreadySubmitted === '1';
 
   function scrollToGears() {
-    if (!gearsSection) return;
+    var target = alreadySubmitted ? answersSection : gearsSection;
+    if (!target) return;
     requestAnimationFrame(function () {
-      gearsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
 
