@@ -25,11 +25,14 @@
   var introModal = document.getElementById('intro-modal');
   var introBtn = document.getElementById('intro-next-btn');
   var gearsSection = document.getElementById('gears');
+  var answersSection = document.getElementById('soal');
+  var alreadySubmitted = document.body.dataset.alreadySubmitted === '1';
 
   function scrollToGears() {
-    if (!gearsSection) return;
+    var target = alreadySubmitted ? answersSection : gearsSection;
+    if (!target) return;
     requestAnimationFrame(function () {
-      gearsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
 
@@ -178,6 +181,9 @@
       el.focus({ preventScroll: true });
     }
   }
+
+  // Halaman read-only hanya menampilkan jawaban tersimpan; tidak memasang handler submit.
+  if (form.dataset.readonly === '1') return;
 
   function validate() {
     for (var i = 0; i < requiredFields.length; i++) {
